@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infrastructure Deployment Demo</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: #f8f9fa;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      h1 {
+        color: #0069d9;
+      }
+      .card {
+        background: white;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+      }
+      .diagram {
+        display: flex;
+        justify-content: center;
+        margin: 2rem 0;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true });
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>Infrastructure as Code: Mission Accomplished! 🚀</h1>
+      <p>This automated deployment is managed by Terraform and Ansible.</p>
+    </header>
+
+    <div class="card">
+      <h2>Architecture & Deployment Flow</h2>
+      <p>
+        Here is a high-level view of how this webpage made it to the internet:
+      </p>
+
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart TD
+    Local(Local Machine)
+    
+    subgraph Provisioning
+        TF[Terraform]
+    end
+    
+    subgraph Configuration
+        ANS[Ansible]
+    end
+    
+    subgraph Cloud Infrastructure
+        DO[(DigitalOcean Droplet<br/>Ubuntu 22.04)]
+        NGINX[Nginx Web Server]
+        HTML[index.html]
+    end
+
+    Local -->|"1. terraform apply"| TF
+    TF -->|"Provisions info"| DO
+    
+    Local -->|"2. ansible-playbook"| ANS
+    ANS -->|"Installs"| NGINX
+    ANS -->|"Deploys"| HTML
+    
+    DO --- NGINX
+    NGINX --- HTML
+    
+    User((End User)) -->|"HTTP (Port 80)"| NGINX
+        </pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Under the Hood: Our Tech Stack</h2>
+      <ul>
+        <li>
+          <strong>Terraform:</strong> Declared a DigitalOcean Droplet resource
+          (<code>s-1vcpu-512mb-10gb</code>) in the Bangalore (<code>blr1</code>)
+          region using our API token.
+        </li>
+        <li>
+          <strong>Ansible:</strong> Automated the software setup. We created a
+          playbook to update apt caches, install Nginx, start the service, and
+          finally copy over our local <code>static/index.html</code> code to the
+          server's public html directory.
+        </li>
+        <li>
+          <strong>Mermaid.js:</strong> Used for rendering the diagram
+          dynamically in the browser!
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

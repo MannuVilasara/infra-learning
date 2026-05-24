@@ -1,0 +1,20 @@
+- hosts: web
+  become: true
+
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Ensure nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Deploy HTML page
+      copy:
+        src: ../static/index.html
+        dest: /var/www/html/index.html
